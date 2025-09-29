@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 04</title>
+</head>
+
+<body>
+
+    <div id="placeholder1"></div>
+    <div id="placeholder2"></div>
+    <script>
+        /*
+        Задание:
+        Перепишите функцию конструктор Rect. Вынесите методы из экземпляра в прототип.
+        */
+
+        function Rect(width, height) {
+            this.width = width;
+            this.height = height;
+        }
+
+        Rect.prototype.showStats = function (element) {
+            element.insertAdjacentHTML(`beforeend, ${this.width} <br / >`);
+            element.insertAdjacentHTML(`beforeend, ${this.height} <br / >`);
+        }
+ 
+        let rect1 = new Rect(100, 50);
+        let rect2 = new Rect(25, 33);
+
+        let placeholder1 = document.querySelector("#placeholder1");
+        let placeholder2 = document.querySelector("#placeholder2");
+
+        rect1.showStats(placeholder1);
+        rect2.showStats(placeholder2);
+
+        //Мне нужна пояснительная на прототипы, я не понимаю как это работает. :(
+    </script>
+</body>
+
+</html>
